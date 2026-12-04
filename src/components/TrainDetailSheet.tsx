@@ -615,7 +615,7 @@ export const TrainDetailSheet: React.FC<TrainDetailSheetProps> = ({
     };
   }, [activeTrain?.id]);
 
-  // 臨時運行上書き適用（11/6〜11/8は両数・番線変更、それ以外は通常ダイヤ）
+  // 臨時運行上書き適用（適用期間内は両数・番線変更、それ以外は通常ダイヤ）
   const train = useMemo(() => {
     if (!activeTrain) return null;
     return applySpecialOverrides(activeTrain, now);
